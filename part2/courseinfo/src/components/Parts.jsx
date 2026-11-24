@@ -1,13 +1,9 @@
-import React from 'react'
-
-function Parts(props) {
-  console.log('props state for parts', props);
-
+const Part = ({ name, exercises }) => {
   return (
-    <div>
-	  {props.name} {props.exercises}
-    </div>
-  )
-}
+    <li>
+      {name} — <strong>{exercises}</strong> exercises
+    </li>
+  );
+};
 
-export default Parts
+export default Part;

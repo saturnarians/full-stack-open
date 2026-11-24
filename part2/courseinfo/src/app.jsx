@@ -1,12 +1,12 @@
 import Header from "./components/Header";
-// import Course from "./components/Course";
-// import Total from "./components/Total";
+import Course from "./components/Course";
+import Total from "./components/Total";
 
 const App = () => {
   const course = [
     {
       id: 0,
-      name: "Web development Curriculum"
+      name: "Web development Curriculum",
     },
     {
       id: 1,
@@ -54,9 +54,9 @@ const App = () => {
 
   return (
     <div>
-      <Header course={course.name} />
-      {/* <Course parts={course.parts} />
-      <Total parts={course.parts} /> */}
+      <Header courses={course} />
+      <Course courses={course} />
+      <Total courses={course} />
     </div>
   );
 };

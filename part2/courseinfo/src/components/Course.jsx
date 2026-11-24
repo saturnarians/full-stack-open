@@ -1,21 +1,26 @@
-import React from 'react'
-import Parts from './Parts'
+import Part from "./Parts";
 
-function Course(props) {
-	console.log('props state for course', props);
+const Course = ({ courses }) => {
+  const coursesWithParts = courses.filter((course) => Array.isArray(course.parts));
+
   return (
-    <div>
-	  {props.parts.map((part) => (
-		  <div key={part.id}>
-	  <Parts name={props.parts[0].name} exercises={props.parts[0].exercises} />
-    <Parts name={props.parts[1].name} exercises={props.parts[1].exercises} />
-    <Parts name={props.parts[2].name} exercises={props.parts[2].exercises} />
-    <Parts name={props.parts[3].name} exercises={props.parts[3].exercises} />
-    </div>
-	  )
-	  )}
-		  </div>
-  )
-}
+    <section>
+      {coursesWithParts.map((course) => (
+        <article key={course.id}>
+          <h2>{course.name}</h2>
+          <ul>
+            {course.parts.map((part) => (
+              <Part
+                key={`${course.id}-${part.id}`}
+                name={part.name}
+                exercises={part.exercises}
+              />
+            ))}
+          </ul>
+        </article>
+      ))}
+    </section>
+  );
+};
 
 export default Course;

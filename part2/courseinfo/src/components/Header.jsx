@@ -1,17 +1,17 @@
-import React from 'react';
+const Header = ({ courses }) => {
+  const mainTitle = courses[0]?.name || "Curriculum"; 
+  const courseList = courses.slice(1); //
 
-function Header(props) {
-    console.log('props state for header:', props);
   return (
-    <div>
-      {props.course &
-        Object.values(props.course)
-          .slice(0, 2)
-          .map((value, index) => (
-            <h2 key={index}>{value}</h2>
-          ))}
-    </div>
+    <header>
+      <h1>{mainTitle}</h1>
+      <ul>
+        {courseList.map((course) => (
+          <li key={course.id}>{course.name}</li>
+        ))}
+      </ul>
+    </header>
   );
-}
+};
 
 export default Header;
